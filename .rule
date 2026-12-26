@@ -1,0 +1,42 @@
+src/
+│
+├── app/                    # Router, guards, App.vue
+│
+├── pages/                  # Route-level pages
+│   ├── landing/
+│   ├── auth/
+│   ├── family/
+│   ├── system/
+│   └── error/
+│
+├── widgets/                # Composite UI blocks
+│   ├── landing-header/
+│   ├── landing-footer/
+│   ├── landing-hero/
+│   ├── landing-features/
+│   ├── landing-pricing/
+│   ├── family-layout/
+│   ├── system-layout/
+│   └── ...
+│
+├── features/               # User actions (forms, modals)
+│   ├── auth-forms/
+│   ├── family-tree-edit/
+│   ├── album-upload/
+│   └── ...
+│
+├── entities/               # Domain data + API hooks + stores
+│   ├── user/
+│   ├── family/
+│   ├── family-member/
+│   ├── article/
+│   └── ...
+│
+└── shared/                 # Shared infrastructure
+    ├── api/
+    ├── ui/
+    ├── utils/
+    ├── composables/
+    ├── types/
+    ├── lib/
+    └── styles/

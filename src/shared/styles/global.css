@@ -1,0 +1,392 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens của toàn bộ ứng dụng. Component chỉ dùng tên token (bg-brand, text-ink...),
+ * không viết mã màu hay tên font trực tiếp.
+ */
+@theme {
+  /* Một font duy nhất, hỗ trợ đầy đủ dấu tiếng Việt */
+  --font-sans: "Be Vietnam Pro", "Noto Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Noto Serif", "Times New Roman", Georgia, serif;
+
+  /* Xanh ngọc trầm: hành động chính */
+  --color-brand: #2f6660;
+  --color-brand-hover: #24504b;
+  --color-brand-soft: #e2ede9;
+  --color-brand-muted: #5f7672;
+
+  /* Đồng cổ: điểm nhấn trang trí (dùng accent-strong khi là chữ để đủ tương phản) */
+  --color-accent: #ad9262;
+  --color-accent-strong: #735c31;
+  --color-accent-line: #d8c8a2;
+  --color-accent-soft: #f4edda;
+
+  /* Chữ và nền */
+  --color-ink: #2f2a24;
+  --color-ink-muted: #6b6256;
+  --color-surface: #fcfaf4;
+  --color-surface-muted: #f3eee1;
+  --color-line: #e6dcc5;
+
+  /* Trạng thái */
+  --color-danger: #c0262c;
+  --color-danger-hover: #a01f25;
+  --color-danger-soft: #fdecec;
+  --color-success: #157347;
+  --color-warning: #9a6700;
+  --color-info: #1d5fa7;
+
+  /* Tên cũ đang được dùng trong template */
+  --color-border: #d8c8a2;
+  --color-amber-accent: #ad9262;
+  --color-hero-bg: #f3eee1;
+  --color-sepia-dark: #5e4632;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Tiêu đề dùng chữ có chân cho đúng không khí cổ */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* ---------- Nút (dùng qua AppButton / AppIconButton) ---------- */
+  .app-btn {
+    @apply relative inline-flex cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-transparent font-semibold tracking-tight transition-all duration-200 ease-out enabled:hover:-translate-y-px enabled:active:translate-y-0 enabled:active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-55;
+  }
+
+  .app-btn__icon {
+    @apply shrink-0 transition-transform duration-200 ease-out;
+  }
+
+  /* Icon nhích nhẹ để báo nút bấm được; không đụng icon đang quay */
+  .app-btn:enabled:hover .app-btn__icon:not(.animate-spin) {
+    @apply scale-110;
+  }
+
+  .app-btn:enabled:hover .app-btn__icon.order-last:not(.animate-spin) {
+    @apply translate-x-0.5;
+  }
+
+  .app-btn--sm {
+    @apply min-h-8 rounded-lg px-3 py-1.5 text-xs;
+  }
+
+  .app-btn--sm .app-btn__icon {
+    @apply size-3.5;
+  }
+
+  .app-btn--md {
+    @apply min-h-10 px-4 py-2 text-sm;
+  }
+
+  .app-btn--md .app-btn__icon {
+    @apply size-4;
+  }
+
+  .app-btn--lg {
+    @apply min-h-12 px-6 py-3 text-sm;
+  }
+
+  .app-btn--lg .app-btn__icon {
+    @apply size-[18px];
+  }
+
+  /* Nút nền đặc: chuyển sắc nhẹ, viền sáng phía trên, bóng cùng tông */
+  .app-btn--primary {
+    @apply bg-linear-to-b from-[color-mix(in_oklab,var(--color-brand),white_8%)] to-brand text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_1px_2px_rgb(35_64_48/0.3)] enabled:hover:from-brand enabled:hover:to-brand-hover enabled:hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.16),0_8px_18px_-8px_rgb(35_64_48/0.65)];
+  }
+
+  .app-btn--secondary {
+    @apply border-line bg-linear-to-b from-white to-surface text-ink shadow-[0_1px_2px_rgb(59_42_23/0.08)] enabled:hover:border-accent-line enabled:hover:to-surface-muted enabled:hover:shadow-[0_8px_16px_-10px_rgb(59_42_23/0.45)];
+  }
+
+  .app-btn--outline {
+    @apply border-brand/45 bg-white/60 text-brand enabled:hover:border-brand enabled:hover:bg-brand-soft;
+  }
+
+  .app-btn--ghost {
+    @apply text-ink-muted enabled:hover:translate-y-0 enabled:hover:bg-surface-muted enabled:hover:text-ink;
+  }
+
+  .app-btn--danger {
+    @apply bg-linear-to-b from-[color-mix(in_oklab,var(--color-danger),white_8%)] to-danger text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_1px_2px_rgb(160_31_37/0.3)] enabled:hover:from-danger enabled:hover:to-danger-hover enabled:hover:shadow-[0_8px_18px_-8px_rgb(160_31_37/0.65)];
+  }
+
+  .app-btn--danger-soft {
+    @apply border-danger/20 bg-danger-soft text-danger enabled:hover:border-danger enabled:hover:bg-danger enabled:hover:text-white;
+  }
+
+  .app-icon-btn {
+    @apply inline-flex shrink-0 cursor-pointer items-center justify-center rounded-xl border border-transparent transition-all duration-200 ease-out enabled:active:scale-90 disabled:cursor-not-allowed disabled:opacity-45;
+  }
+
+  .app-icon-btn > svg {
+    @apply transition-transform duration-200 ease-out;
+  }
+
+  .app-icon-btn:enabled:hover > svg:not(.animate-spin) {
+    @apply scale-110;
+  }
+
+  .app-icon-btn--sm {
+    @apply size-8 rounded-lg;
+  }
+
+  .app-icon-btn--sm > svg {
+    @apply size-4;
+  }
+
+  .app-icon-btn--md {
+    @apply size-10;
+  }
+
+  .app-icon-btn--md > svg {
+    @apply size-[18px];
+  }
+
+  .app-icon-btn--neutral {
+    @apply text-ink-muted enabled:hover:border-line enabled:hover:bg-surface-muted enabled:hover:text-ink;
+  }
+
+  .app-icon-btn--brand {
+    @apply text-brand enabled:hover:border-brand/25 enabled:hover:bg-brand-soft;
+  }
+
+  .app-icon-btn--danger {
+    @apply text-danger enabled:hover:border-danger/25 enabled:hover:bg-danger-soft;
+  }
+
+  .app-icon-btn--inverse {
+    @apply text-white/80 enabled:hover:border-white/20 enabled:hover:bg-white/15 enabled:hover:text-white;
+  }
+
+  /* Màn cảm ứng cần vùng chạm tối thiểu 44px */
+  @media (pointer: coarse) {
+    .app-icon-btn--md {
+      @apply size-11;
+    }
+  }
+
+  /* ---------- Ô nhập liệu ---------- */
+  .app-control {
+    @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition-colors placeholder:text-ink-muted/60 focus:border-brand focus:ring-2 focus:ring-brand/20 disabled:cursor-not-allowed disabled:bg-surface-muted;
+  }
+
+  select.app-control {
+    @apply cursor-pointer appearance-none pr-10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b5f4f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+    background-size: 1rem;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--color-brand);
+  }
+
+  textarea.app-control {
+    @apply resize-y;
+  }
+
+  .app-control--error {
+    @apply border-danger focus:border-danger focus:ring-danger/20;
+  }
+
+  .app-label {
+    @apply text-sm font-medium text-ink;
+  }
+
+  /* ---------- Bảng dữ liệu: không bẻ dòng giữa giá trị, bảng rộng thì cuộn ngang ---------- */
+  table th,
+  table td {
+    white-space: nowrap;
+  }
+
+  table td p {
+    max-width: 22rem;
+    white-space: normal;
+  }
+
+  /* Ô lưới được phép co lại, nội dung dài không đẩy cả trang tràn ngang */
+  .grid > * {
+    min-width: 0;
+  }
+
+  .app-card {
+    @apply rounded-lg border border-line bg-surface shadow-sm;
+  }
+
+  /* Thẻ có khung kép và góc hồi văn */
+  .app-card--framed {
+    border-color: var(--color-accent-line);
+    background-color: var(--color-surface);
+    position: relative;
+  }
+
+  .app-card--framed::before,
+  .app-card--framed::after {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    background: url("../../assets/patterns/goc.svg") center / contain no-repeat;
+    pointer-events: none;
+  }
+
+  .app-card--framed::before {
+    top: 4px;
+    left: 4px;
+  }
+
+  .app-card--framed::after {
+    right: 4px;
+    bottom: 4px;
+    rotate: 180deg;
+  }
+
+  /* Nền giấy có vân mây rất nhạt cho vùng nội dung */
+  .app-paper {
+    background-color: var(--color-surface-muted);
+    background-image: url("../../assets/patterns/may.svg");
+  }
+
+  /* Dải hồi văn ngăn cách các khu vực */
+  .app-meander {
+    height: 12px;
+    background: url("../../assets/patterns/hoi-van.svg") repeat-x left center;
+  }
+}
+
+/* ---------- Điện thoại và màn cảm ứng ---------- */
+@media (max-width: 767px) {
+  /* iOS tự phóng to trang khi chạm vào ô nhập có chữ nhỏ hơn 16px */
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Bảng gắn v-stack-table: mỗi dòng thành một thẻ, mỗi ô là một cặp "tên cột - giá trị" */
+  table.stack-table,
+  table.stack-table tbody,
+  table.stack-table tr {
+    display: block;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  table.stack-table thead,
+  table.stack-table colgroup {
+    display: none;
+  }
+
+  table.stack-table tbody tr {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  table.stack-table tbody td {
+    display: block;
+    width: 100% !important;
+    min-width: 0;
+    padding: 0.3rem 0.875rem !important;
+    text-align: left !important;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  table.stack-table tbody td[data-label] {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    column-gap: 0.75rem;
+    align-items: start;
+  }
+
+  table.stack-table tbody td[data-label]::before {
+    content: attr(data-label);
+    grid-column: 1;
+    grid-row: 1 / span 6;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-ink-muted);
+    overflow-wrap: normal;
+  }
+
+  table.stack-table tbody td[data-label] > * {
+    grid-column: 2;
+    justify-self: start;
+    min-width: 0 !important;
+    max-width: 100%;
+  }
+
+  table.stack-table tbody td * {
+    white-space: normal;
+  }
+}
+
+@media (pointer: coarse) {
+  .app-btn--sm {
+    min-height: 2.5rem;
+  }
+
+  .app-icon-btn--sm {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+
+/* Không có chuột thì không "rê" được: nút ẩn chờ rê chuột phải luôn hiện */
+@media (hover: none) {
+  [class*="group-hover:opacity-100"] {
+    opacity: 1 !important;
+  }
+}
+
+.bg-hero {
+  background-color: var(--color-hero-bg);
+}
+
+.text-sepia-dark {
+  color: var(--color-sepia-dark);
+}
+
+.border-sepia-dark\/20 {
+  border-color: color-mix(in srgb, var(--color-sepia-dark) 20%, transparent);
+}
+
+/* Thẻ cây gia phả: bóng nhẹ, rõ hơn khi rê chuột */
+.node {
+  filter: drop-shadow(0 2px 3px rgb(62 39 35 / 0.22));
+  transition: filter 0.2s ease;
+}
+
+.node:hover {
+  filter: drop-shadow(0 5px 8px rgb(62 39 35 / 0.3));
+}

@@ -6,13 +6,8 @@ declare module "*.vue" {
   export default component;
 }
 
-import 'vue-router'
-declare module 'vue-router' {
-  interface RouteMeta {
-    requiresAuth?: boolean
-    requiresActiveAccount?: boolean
-    requiresSystemRole?: boolean
-    guestOnly?: boolean
-    permissions?: string[]
-  }
+declare module "@wangeditor/editor-for-vue" {
+  import type { DefineComponent } from "vue";
+  export const Editor: DefineComponent<any, any, any>;
+  export const Toolbar: DefineComponent<any, any, any>;
 }

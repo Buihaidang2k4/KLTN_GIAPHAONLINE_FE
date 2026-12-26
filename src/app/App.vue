@@ -1,12 +1,23 @@
 <script setup lang="ts">
 import { RouterView } from 'vue-router';
 import { Toaster } from 'vue-sonner';
+import { AppOfflineBanner } from '@/shared/ui';
+import { computed, watch } from 'vue';
+import { useQueryClient } from '@tanstack/vue-query';
+import { currentLocale } from '@/shared/i18n';
+
+const queryClient = useQueryClient();
+const locale = computed(currentLocale);
+
+// Dữ liệu do máy chủ dịch (câu trả về, mô tả vai trò/quyền) cần tải lại.
+watch(locale, () => queryClient.invalidateQueries());
 </script>
 
 <template>
     <div class="app-container">
+        <AppOfflineBanner />
         <main class="main-content">
-            <RouterView />
+            <RouterView :key="locale" />
         </main>
 
         <Toaster rich-colors position="top-right" :close-button="true" :expand="false" :visible-toasts="5"

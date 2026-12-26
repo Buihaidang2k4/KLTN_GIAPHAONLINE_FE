@@ -3,12 +3,15 @@ import adminRoutes from "./admin.routes";
 import authRoutes from "./auth.routes";
 import publicRoutes from "./public.routes";
 import userRoutes from "./user.routes";
-import { getCurrentUser } from "@/composables/auth/auth.storage";
-import { authService } from "@/services/auth.service";
-import { hasAnyPermission } from "@/composables/auth/auth.permission.helper";
-import { roleService } from "@/services/role.service";
+import { profileQueryOptions } from "@/entities/user/api/useProfileQuery";
+import { queryClient } from "@/shared/lib/queryClient";
+import type { AccountDetailsRes } from "@/shared/types/account/account.types";
+import { hasAnyPermission } from "@/entities/user/model/auth.permission.helper";
+import { roleService } from "@/shared/api/role.service";
+import { ACCOUNT_STATUS } from '@/shared/constants/type.constants'
 
-export const clearRouterCache = () => { _cachedProfile = null; }
+const isPublicRoute = (to: { matched: { meta: Record<string, unknown> }[] }) =>
+    to.matched.some((record) => record.meta.public === true)
 
 // router
 const routes: RouteRecordRaw[] = [
@@ -19,19 +22,19 @@ const routes: RouteRecordRaw[] = [
     {
         path: "/403",
         name: "Forbidden",
-        component: () => import("@/views/error/ForbiddenPage.vue"),
+        component: () => import("@/pages/error/ui/ForbiddenPage.vue"),
     },
     {
         path: "/:pathMatch(.*)*",
         name: "NotFound",
-        component: () => import("@/views/error/NotFound.vue"),
+        component: () => import("@/pages/error/ui/NotFound.vue"),
     },
 ]
 
 const router = createRouter({
     history: createWebHistory(),
     routes,
-    scrollBehavior(to, from, savedPosition) {
+    scrollBehavior(to, _from, savedPosition) {
         // nếu có savedPosition thì trả về savedPosition
         if (savedPosition) {
             return savedPosition;
@@ -48,40 +51,37 @@ const router = createRouter({
     }
 })
 
-// Cache profile trong memory để tránh gọi API mỗi lần navigate
-let _cachedProfile: any = null;
+/**
+ * Tài khoản đang đăng nhập. Trang công khai chỉ đọc cache để không gọi API thừa;
+ * các trang còn lại tải (hoặc tải lại khi cache đã bị invalidate).
+ */
+const loadCurrentAccount = async (isPublic: boolean): Promise<AccountDetailsRes | null> => {
+    if (isPublic) {
+        return queryClient.getQueryData<AccountDetailsRes>(profileQueryOptions.queryKey) ?? null;
+    }
+    try {
+        return (await queryClient.fetchQuery(profileQueryOptions)) ?? null;
+    } catch {
+        return null;
+    }
+};
 
-router.beforeEach(async (to, from, next) => {
+/** Chặn truy cập theo đăng nhập, trạng thái tài khoản, vai trò hệ thống và quyền của route. */
+router.beforeEach(async (to, _from, next) => {
     const isGuestOnly = !!to.meta.guestOnly;
     const requiresAuth = !!to.meta.requiresAuth;
     const requiresActiveAccount = !!to.meta.requiresActiveAccount;
     const requiresSystemRole = !!to.meta.requiresSystemRole;
     const requiredPermissions = to.meta.permissions as string[] | undefined;
 
-    let profileRes = null;
-
-    try {
-        const currentAccount = getCurrentUser();
-        if (currentAccount) {
-            profileRes = { data: currentAccount };
-            _cachedProfile = profileRes;
-        } else if (_cachedProfile) {
-            profileRes = _cachedProfile;
-        } else {
-            profileRes = await authService.getMyInfo();
-            _cachedProfile = profileRes;
-        }
-    } catch (error) {
-        profileRes = null;
-        _cachedProfile = null;
-    }
-
-    const currentAccount = profileRes?.data ?? null;
+    const currentAccount = await loadCurrentAccount(isPublicRoute(to));
     const isLoggedIn = !!currentAccount;
-    const isActive = currentAccount?.accountStatus === "ACTIVE";
+    const isActive = currentAccount?.accountStatus === ACCOUNT_STATUS.ACTIVE;
 
     if (isGuestOnly && isLoggedIn) {
-        return next("/family/tong-quan");
+        // Inactive accounts must verify first — don't bounce them to family
+        if (!isActive) return next("/verify-account");
+        return next("/family/dashboard");
     }
 
     if (requiresAuth && !isLoggedIn) {
@@ -91,7 +91,9 @@ router.beforeEach(async (to, from, next) => {
         });
     }
 
+    // Allow inactive users onto verify-account; block other active-only routes
     if (requiresActiveAccount && isLoggedIn && !isActive) {
+        if (to.path === "/verify-account") return next();
         return next("/verify-account");
     }
 

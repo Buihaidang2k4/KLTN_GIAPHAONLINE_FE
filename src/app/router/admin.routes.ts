@@ -1,4 +1,4 @@
-import SystemLayout from "@/components/layouts/system/SystemLayout.vue";
+﻿import SystemLayout from "@/widgets/system-layout/ui/SystemLayout.vue";
 
 export default [
     {
@@ -9,52 +9,52 @@ export default [
             {
                 path: "",
                 name: "SystemDashboard",
-                component: () => import("@/views/dashboard/SystemDashboard.vue"),
+                component: () => import("@/pages/system/ui/SystemDashboard.vue"),
             },
             {
                 path: "accounts",
                 name: "Accounts",
-                component: () => import("@/views/dashboard/DashboardAccounts.vue"),
+                component: () => import("@/pages/system/ui/DashboardAccounts.vue"),
             },
             {
                 path: "subscriptions",
                 name: "Subscriptions",
-                component: () => import("@/views/dashboard/DashboardSubscriptions.vue"),
+                component: () => import("@/pages/system/ui/DashboardSubscriptions.vue"),
             },
             {
                 path: "transactions",
                 name: "Transactions",
-                component: () => import("@/views/dashboard/DashboardTransactions.vue"),
+                component: () => import("@/pages/system/ui/DashboardTransactions.vue"),
             },
             {
-                path: "posts",
+                path: "articles",
                 name: "Posts",
-                component: () => import("@/views/dashboard/DashboardArticle.vue"),
+                component: () => import("@/pages/system/ui/DashboardArticles.vue"),
             },
             {
                 path: "categories",
                 name: "Categories",
-                component: () => import("@/views/dashboard/DashboardCategories.vue"),
+                component: () => import("@/pages/system/ui/DashboardCategories.vue"),
             },
-            {
-                path: "web-config",
-                name: "WebConfig",
-                component: () => import("@/views/dashboard/DashboardWebConfig.vue"),
-            },
+            // {
+            //     path: "web-config",
+            //     name: "WebConfig",
+            //     component: () => import("@/pages/system/ui/DashboardWebConfig.vue"),
+            // },
             {
                 path: "roles",
                 name: "Roles",
-                component: () => import("@/views/dashboard/DashboardRoles.vue"),
+                component: () => import("@/pages/system/ui/DashboardRoles.vue"),
             },
             {
                 path: "permissions",
                 name: "Permissions",
-                component: () => import("@/views/dashboard/DashboardPermissions.vue"),
+                component: () => import("@/pages/system/ui/DashboardPermissions.vue"),
             },
             {
                 path: "feedbacks",
                 name: "Feedbacks",
-                component: () => import("@/views/dashboard/DashboardFeedbacks.vue"),
+                component: () => import("@/pages/system/ui/DashboardFeedbacks.vue"),
             },
 
         ]

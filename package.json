@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "i18n:check": "node scripts/check-i18n.mjs"
   },
   "dependencies": {
     "@balkangraph/familytree.js": "^1.9.47",
@@ -22,9 +23,11 @@
     "@wangeditor/editor-for-vue": "^5.1.12",
     "axios": "^1.13.2",
     "chart.js": "^4.5.1",
+    "dompurify": "^3.4.4",
     "exceljs": "^4.4.0",
     "franc": "^6.2.0",
     "jspdf": "^4.2.1",
+    "leaflet": "^1.9.4",
     "lucide-vue-next": "^0.562.0",
     "pinia": "^3.0.4",
     "pinia-plugin-persistedstate": "^4.7.1",
@@ -33,6 +36,7 @@
     "vee-validate": "^4.15.1",
     "vue": "^3.5.24",
     "vue-chartjs": "^5.3.3",
+    "vue-i18n": "^10.0.7",
     "vue-router": "^4.6.4",
     "vue-sonner": "^2.0.9",
     "xlsx": "^0.18.5",
@@ -41,6 +45,7 @@
     "zod": "^3.25.76"
   },
   "devDependencies": {
+    "@types/leaflet": "^1.9.23",
     "@types/node": "^24.10.1",
     "@types/sockjs-client": "^1.5.4",
     "@vitejs/plugin-vue": "^6.0.5",

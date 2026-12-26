@@ -1,119 +1,138 @@
-import UserLayout from "@/components/layouts/user/UserLayout.vue";
+﻿import UserLayout from "@/widgets/family-layout/ui/UserLayout.vue";
 
 export default [
     {
-        path: "/family/so-do-cay",
+        path: "/family/tree-chart",
         name: "FamilyChart",
-        component: () => import("@/views/family/FamilyChartViewer.vue"),
+        component: () => import("@/pages/family/ui/FamilyChartViewer.vue"),
         meta: { requiresAuth: true, requiresActiveAccount: true },
     },
     {
         path: "/family",
         component: UserLayout,
-        redirect: "/family/tong-quan",
+        redirect: "/family/dashboard",
         meta: { requiresAuth: true, requiresActiveAccount: true },
         children: [
             {
-                path: "tong-quan",
+                path: "dashboard",
                 name: "FamilyDashboard",
-                component: () => import("@/views/family/FamilyDashboardPage.vue"),
+                component: () => import("@/pages/family/ui/FamilyDashboardPage.vue"),
             },
             {
-                path: "danh-sach",
+                path: "trees",
                 name: "FamilyList",
-                component: () => import("@/views/family/FamilyTreeContainerPage.vue"),
+                component: () => import("@/pages/family/ui/FamilyTreeContainerPage.vue"),
             },
             {
-                path: "phan-hoi",
+                path: "feedback",
                 name: "FamilyFeedback",
-                component: () => import("@/views/family/FamilyFeedbackPage.vue"),
+                component: () => import("@/pages/family/ui/FamilyFeedbackPage.vue"),
             },
             {
-                path: "su-kien",
+                path: "events",
                 name: "FamilyEvents",
-                component: () => import("@/views/family/FamilyEventsPage.vue"),
-                meta: { permissions: ["EVENT_MANAGE"] },
+                component: () => import("@/pages/family/ui/FamilyEventsPage.vue"),
             },
             {
-                path: "danh-muc-bai-viet",
+                path: "post-categories",
                 name: "FamilyPostCategory",
-                component: () => import("@/views/family/FamilyPostCategoryPage.vue"),
-                meta: { permissions: ["POST_MANAGE"] },
+                component: () => import("@/pages/family/ui/FamilyPostCategoryPage.vue"),
             },
             {
-                path: "thu-vien-anh",
+                path: "albums",
                 name: "FamilyAlbum",
-                component: () => import("@/views/family/FamilyAlbumsPage.vue"),
-                meta: { permissions: ["ALBUM_MANAGE"] },
+                component: () => import("@/pages/family/ui/FamilyAlbumsPage.vue"),
             },
             {
-                path: "bai-viet",
+                path: "posts",
                 name: "FamilyPost",
-                component: () => import("@/views/family/FamilyPostsPage.vue"),
-                meta: { permissions: ["POST_MANAGE"] },
+                component: () => import("@/pages/family/ui/FamilyPostsPage.vue"),
             },
             {
-                path: "bai-viet/soan-thao",
+                path: "posts/editor/:postId(\\d+)?",
                 name: "FamilyPostEditor",
-                component: () => import("@/views/family/FamilyPostEditorPage.vue"),
-                meta: { permissions: ["POST_MANAGE"] },
+                component: () => import("@/pages/family/ui/FamilyPostEditorPage.vue"),
             },
             {
-                path: "cau-hinh",
+                path: "news",
+                name: "FamilyNews",
+                component: () => import("@/pages/family/ui/FamilyNewsPage.vue"),
+            },
+            {
+                path: "news/:postId(\\d+)",
+                name: "FamilyNewsDetail",
+                component: () => import("@/pages/family/ui/FamilyNewsDetailPage.vue"),
+            },
+            {
+                path: "settings",
                 name: "FamilySetting",
-                component: () => import("@/views/family/FamilySettingPage.vue"),
-                meta: { permissions: ["FAM_SETTINGS_EDIT"] },
+                component: () => import("@/pages/family/ui/FamilySettingPage.vue"),
             },
             {
-                path: "quan-li-loi-moi",
-                name: "FamilyManageInvition",
-                component: () => import("@/views/family/FamilyManageInvitationPage.vue"),
+                path: "invitations",
+                name: "FamilyManageInvitation",
+                component: () => import("@/pages/family/ui/FamilyManageInvitationPage.vue"),
             },
             {
-                path: "thanh-tich",
+                path: "achievements",
                 name: "FamilyAchievements",
-                component: () => import("@/views/family/FamilyAchievementsPage.vue"),
+                component: () => import("@/pages/family/ui/FamilyAchievementsPage.vue"),
             },
             {
-                path: "phong-tuc",
+                path: "kinship",
+                name: "FamilyKinship",
+                component: () => import("@/pages/family/ui/FamilyKinshipPage.vue"),
+            },
+            {
+                path: "fund",
+                name: "FamilyFund",
+                component: () => import("@/pages/family/ui/FamilyFundPage.vue"),
+            },
+            {
+                path: "graves",
+                name: "FamilyGraves",
+                component: () => import("@/pages/family/ui/FamilyGravesPage.vue"),
+            },
+            {
+                path: "customs",
                 name: "FamilyCustoms",
-                component: () => import("@/views/family/FamilyCustomsPage.vue"),
+                component: () => import("@/pages/family/ui/FamilyCustomsPage.vue"),
             },
             {
-                path: "quan-li-thanh-vien",
+                path: "members",
                 name: "FamilyManage",
-                component: () => import("@/views/family/FamilyManageMembersPage.vue")
+                component: () => import("@/pages/family/ui/FamilyManageMembersPage.vue")
             },
             {
-                path: "tai-khoan",
+                path: "account",
                 name: "FamilyAccount",
-                component: () => import("@/views/family/FamilyAccountsPage.vue")
+                component: () => import("@/pages/family/ui/FamilyAccountsPage.vue")
             },
             {
-                path: "lich-su-hoat-dong",
+                path: "activity",
                 name: "FamilyAuditHistory",
-                component: () => import("@/views/family/FamilyAuditHistorysPage.vue")
+                component: () => import("@/pages/family/ui/FamilyAuditHistoryPage.vue")
             },
             {
-                path: "dich-vu",
+                path: "plans",
                 name: "FamilyService",
-                component: () => import("@/views/family/FamilyServicePage.vue")
+                component: () => import("@/pages/family/ui/FamilyServicePage.vue")
             },
             {
-                path: "thanh-toan/:planId",
+                path: "plans/:planId/checkout",
                 name: "FamilyPaymentDetails",
-                component: () => import("@/views/family/FamilyServiceDetails.vue")
+                component: () => import("@/pages/family/ui/FamilyPaymentDetailsPage.vue")
             },
             {
-                path: "chi-tiet-thanh-toan",
+                path: "payments/result",
                 name: "FamilyPaymentResult",
-                component: () => import("@/views/family/FamilyPaymentResult.vue")
+                component: () => import("@/pages/family/ui/FamilyPaymentResult.vue")
             },
 
             {
-                path: "lich-su-thanh-toan",
+                path: "payments",
                 name: "FamilyPaymentHistory",
-                component: () => import("@/views/family/FamilyPaymentHistoryPage.vue")
+                component: () => import("@/pages/family/ui/FamilyPaymentHistoryPage.vue")
             }
 
         ],

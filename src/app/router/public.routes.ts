@@ -1,6 +1,12 @@
-import HomeLayout from "@/components/layouts/home/HomeLayout.vue";
+import HomeLayout from "@/widgets/landing-layout/ui/HomeLayout.vue";
 
 export default [
+    {
+        path: "/share/:token",
+        name: "SharedTree",
+        component: () => import("@/pages/share/ui/SharedTreePage.vue"),
+        meta: { public: true },
+    },
     {
         path: "/",
         component: HomeLayout,
@@ -8,20 +14,20 @@ export default [
             {
                 path: "",
                 name: "Home",
-                component: () => import("@/views/home/HomePage.vue"),
+                component: () => import("@/pages/landing/ui/HomePage.vue"),
                 meta: { public: true }
             },
 
             {
-                path: "post",
+                path: "articles",
                 name: "HomePost",
-                component: () => import("@/views/home/HomePostPage.vue"),
+                component: () => import("@/pages/landing/ui/HomePostPage.vue"),
                 meta: { public: true }
             },
             {
-                path: "post/:slug",
+                path: "articles/:slug",
                 name: "HomePostDetails",
-                component: () => import("@/views/home/HomePostPageDetails.vue"),
+                component: () => import("@/pages/landing/ui/HomePostPageDetails.vue"),
                 meta: { public: true }
             },
         ]

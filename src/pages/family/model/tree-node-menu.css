@@ -1,0 +1,69 @@
+/* Menu thao tác trên thẻ thành viên, phong cách trang giấy cổ (Balkan tự dựng DOM nên cần CSS toàn cục). */
+.bft-family-menu {
+  min-width: 220px !important;
+  padding: 8px !important;
+  border: 1px solid #6e5430 !important;
+  border-radius: 3px !important;
+  outline: 1px solid rgb(110 84 48 / 0.35);
+  outline-offset: -5px;
+  background: #f7f0de !important;
+  box-shadow: 0 6px 16px rgb(60 40 20 / 0.25) !important;
+  font-family: 'Noto Serif', 'Times New Roman', Georgia, serif !important;
+}
+
+.bft-family-menu [data-item] {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 9px 16px 9px 12px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #33271a !important;
+  font-size: 14px !important;
+  white-space: nowrap !important;
+  cursor: pointer;
+}
+
+.bft-family-menu [data-item] + [data-item] {
+  border-top: 1px dotted rgb(110 84 48 / 0.3) !important;
+}
+
+.bft-family-menu [data-item] svg {
+  flex-shrink: 0 !important;
+  width: 17px !important;
+  height: 17px !important;
+  margin: 0 !important;
+  color: #6e5430;
+}
+
+.bft-family-menu [data-item] span {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Lặp [data-item] để thắng màu hover xanh mặc định của thư viện (.bft-light ...) */
+div.bft-family-menu [data-item][data-item]:hover {
+  color: #33271a !important;
+  background: #ece0c2 !important;
+  box-shadow: inset 3px 0 0 #8d2f2b;
+}
+
+div.bft-family-menu [data-item][data-item]:hover svg {
+  filter: none !important;
+}
+
+/* Thao tác xoá tách riêng và tô đỏ để khó bấm nhầm */
+.bft-family-menu [data-item='removeNode'],
+div.bft-family-menu [data-item='removeNode'][data-item]:hover {
+  color: #8d2f2b !important;
+}
+
+.bft-family-menu [data-item='removeNode'] {
+  margin-top: 6px !important;
+  border-top: 1px solid rgb(110 84 48 / 0.5) !important;
+}
+
+.bft-family-menu [data-item='removeNode'] svg {
+  color: #8d2f2b;
+}
